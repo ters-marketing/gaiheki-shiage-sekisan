@@ -54,23 +54,15 @@ CADソフトもプログラミングの知識も要りません。Claudeに図�
 
 ## 導入のしかた
 
-### 1. ダウンロードして zip にする
+### 1. zip をダウンロードする
 
-このリポジトリを丸ごとダウンロードし、zipにします。
+[**Releases**](../../releases/latest) から `gaiheki-shiage-sekisan-skill.zip` をダウンロードします。そのままアップロードできる形になっているので、**解凍も再圧縮もしないでください**。
 
-> **重要**：日本語のファイル名が入っています。Windowsの右クリック「圧縮フォルダー」で固めると**ファイル名が文字化けして動かなくなります**。次のどちらかを使ってください。
->
-> ```powershell
-> # PowerShell（Windows標準）
-> Compress-Archive -Path .\gaiheki-shiage-sekisan\* -DestinationPath skill.zip
-> ```
-> ```
-> 7-Zip の場合：圧縮時に パラメータ欄へ cu=on と入力
-> ```
+> ページ上部の緑の「Code」ボタン →「Download ZIP」は使わないでください。フォルダの階層が1つ余計に付くうえ、Windowsのエクスプローラーで開くと日本語のファイル名が文字化けします。
 
 ### 2. Claude にアップロードする
 
-claude.ai を開き、設定の **Skills**（スキル）から zip をアップロードします。
+claude.ai を開き、設定の **Skills**（スキル）から、ダウンロードした zip をそのままアップロードします。
 
 ### 3. 使えるようになったか確認する
 
