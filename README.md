@@ -54,13 +54,17 @@ CADソフトもプログラミングの知識も要りません。Claudeに図�
 
 ## 導入のしかた
 
-### 1. zip をダウンロードする
+使い方は2通りあります。ふだん **claude.ai**（ブラウザ版・デスクトップアプリ）をお使いの方は、**A だけ読めば大丈夫です。**
+
+### A. claude.ai で使う（ほとんどの方はこちら）
+
+#### 1. zip をダウンロードする
 
 [**Releases**](../../releases/latest) から `gaiheki-shiage-sekisan-skill.zip` をダウンロードします。そのままアップロードできる形になっているので、**解凍も再圧縮もしないでください**。
 
 > ページ上部の緑の「Code」ボタン →「Download ZIP」は使わないでください。フォルダの階層が1つ余計に付くうえ、Windowsのエクスプローラーで開くと日本語のファイル名が文字化けします。
 
-### 2. Claude にアップロードする
+#### 2. Claude にアップロードする
 
 claude.ai のスキル一覧から **新規スキル作成**（「＋」→「スキルを作成」）に進み、その中の**既存のzipをアップロードする**方を選んで、ダウンロードした zip を指定します。
 
@@ -68,9 +72,36 @@ claude.ai のスキル一覧から **新規スキル作成**（「＋」→「�
 >
 > 画面の名前や場所は変わることがあります。見当たらないときは [Claudeヘルプセンター](https://support.claude.com/) の「スキル」の記事をご確認ください。また、設定の **Capabilities（機能）** で「コード実行とファイル作成」がオンになっている必要があります。Team・Enterpriseプランでは、組織の管理者がスキルを許可している必要もあります。
 
-### 3. 使えるようになったか確認する
+#### 3. 使えるようになったか確認する
 
 Claudeに「外壁の数量を拾えますか」と聞いて、このスキルの話が返ってくればOKです。
+
+### B. Claude Code で使う（ターミナルを使う方向け）
+
+ターミナルから2行で入ります。zipのダウンロードもアップロードも不要です。
+
+```
+claude plugin marketplace add ters-marketing/gaiheki-shiage-sekisan
+claude plugin install gaiheki-shiage-sekisan@ters-skills
+```
+
+1行目でこのリポジトリをマーケットプレイスとして登録し、2行目でスキルを入れます。**どのフォルダで実行してもかまいません**（カレントフォルダではなくユーザー単位で入ります）。
+
+入ったかどうかは、こちらで確認できます。
+
+```
+claude plugin details gaiheki-shiage-sekisan
+```
+
+Component inventory に `Skills (1)` と表示されれば成功です。
+
+更新するときは次のコマンドです。
+
+```
+claude plugin update gaiheki-shiage-sekisan@ters-skills
+```
+
+Claude Code 自体をまだ入れていない場合は、[Claude Code のインストール手順](https://code.claude.com/docs/en/setup)をご覧ください。
 
 ---
 
