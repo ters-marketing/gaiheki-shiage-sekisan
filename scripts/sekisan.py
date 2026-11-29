@@ -76,6 +76,35 @@ def surface_qty(main_qty):
     return qty(main_qty)
 
 
+def reveal_area(w, h, depth, n=1, sill=True):
+    """開口部周囲の見込（抱き）の面積㎡。外壁に属する（第5編第2章第1節2(2)）。
+    w, h: 建具の内法寸法 m／depth: 見込幅 m（外壁仕上面〜サッシ枠の外面。矩計図・建具詳細図で読む）
+    n: か所数
+    sill=True: 下辺に金属水切・窓台（仕上なし）がある → 上辺＋左右の3辺（w＋2h）
+    sill=False: 下辺も同じ仕上（建具のない吹抜・開放部など）→ 4辺（2w＋2h）
+    見込幅0.05m以下でその壁と同一主仕上のものは計測しない（材種特則(8)左官材）→ 0 を返す。"""
+    if depth <= TRIM_MAX:
+        return 0.0
+    run = (w + 2 * h) if sill else (2 * w + 2 * h)
+    return qty(run * depth * n)
+
+
+def parapet_areas(length, inner_h, top_w, metal_coping=False):
+    """パラペットの内側面と天端（笠木）の面積㎡。どちらも外壁に属する（パラペット笠木は外壁）。
+    length: 内周の延長 m（各階平面図・屋根伏図の内側の線で取る）
+    inner_h: 内側の外壁仕上の高さ m＝天端 −（屋上防水の立上り上端／押え金物）。
+             防水立上りの部分は屋根（屋上）の立上りなので外壁に入れない（矩計図で読む）
+    top_w: 天端の幅 m（コンクリート天端を塗材で仕上げる場合）
+    metal_coping=True: アルミ等の金属笠木 → 天端は面積に入れず、笠木は延長mで別に拾う
+    左官の笠木は材種特則(8)で「糸幅ごとの延べ長さ」でも計る。仕上塗材の数量としては天端の面積を入れ、
+    延べ長さと糸幅を備考に書く。
+    戻り値 (内側面㎡, 天端㎡, 金属笠木m)"""
+    inner = qty(length * inner_h)
+    if metal_coping:
+        return inner, 0.0, qty(length)
+    return inner, qty(length * top_w), 0.0
+
+
 def check_missing(parts_picked):
     """拾った区分名の集合を渡すと、落としやすい区分を警告として返す。"""
     warn = []
@@ -86,6 +115,8 @@ def check_missing(parts_picked):
 
 
 if __name__ == '__main__':
+    print('見込 AW-1A 7.365×2.050 見込0.15 ×2か所', reveal_area(7.365, 2.050, 0.15, 2))
+    print('パラペット 内周103m 内側1.0m 天端0.2m', parapet_areas(103, 1.0, 0.2))
     ops = [('AW-1', 2.975, 32), ('AW-2', 0.738, 32), ('AW-3', 0.420, 32)]
     tot, taken, skipped = deduct_openings(ops)
     print('控除合計', tot)
