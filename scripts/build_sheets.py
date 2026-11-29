@@ -20,7 +20,9 @@ spec の形（JSON でも Python の dict でも同じ）:
   "project": "○○小学校 校舎改修工事",                 # 集計表 A5 に入る（省略可）
   "cols": [                                            # 仕上列。part の順序は PART_ORDER に従って並べ直す
     {"key": "mf", "part": "外壁", "main": "ﾓﾙﾀﾙ塗り", "surface": "防水形複層塗材E",
-     "base": "ｺﾝｸﾘｰﾄ打放面", "excluded": false},     # excluded=true → 黄色・「診断対象外」
+     "base": "ｺﾝｸﾘｰﾄ打放面", "other": false, "note": null},
+    #  other=true → 列を黄色（ひな形の凡例行「 ：その他の主要な仕上」と対応）
+    #  note="…"  → 6行目にその文字を入れる（既定は空で5〜6行目を結合）。旧 excluded は other の別名
     ...
   ],
   "buildings": [
@@ -324,9 +326,9 @@ def build(spec, out, template=None):
     for lc, k, p, col in layout:
         L = CL(lc)
         _put(su, 5, lc, f'=SUM({L}8:{L}{LAST})', ssnap, fs(5, p))
-        ex = k == 'fin' and col.get('excluded')
-        x6 = _put(su, 6, lc, '診断対象外' if ex else None, ssnap, fs(6, p))
-        if ex:
+        nt = col.get('note') if k == 'fin' else None
+        x6 = _put(su, 6, lc, nt, ssnap, fs(6, p))
+        if nt:
             x6.alignment = Alignment(horizontal='center', vertical='center')
         else:
             su.merge_cells(start_row=5, start_column=lc, end_row=6, end_column=lc)
@@ -373,9 +375,9 @@ def build(spec, out, template=None):
         x.font = copy(f); x.fill = copy(fi); x.number_format = nf
         x.alignment = Alignment(horizontal='center', vertical='center')
 
-    # 診断対象外の列を黄色に
+    # 「その他の主要な仕上」の列を黄色に（ひな形の凡例行と対応）
     for lc, k, p, col in layout:
-        if k == 'fin' and col.get('excluded'):
+        if k == 'fin' and (col.get('other') or col.get('excluded')):
             for rr in range(2, LAST + 1):
                 _yellow(su.cell(row=rr, column=lc))
 

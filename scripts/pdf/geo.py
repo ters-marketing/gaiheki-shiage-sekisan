@@ -219,6 +219,23 @@ def plot(segs, bbox, png, fills=None, width=(0.48, 0.72), figsize=(26, 7), dpi=1
     return png
 
 
+def clip_rect(page, box):
+    """`get_pixmap(clip=...)` に渡す矩形へ変換する。
+
+    page.rotation が0でないPDFでは座標系が2つある:
+      ・get_text() / get_drawings() が返すのは **回転前**（MediaBox）の座標
+      ・get_pixmap(clip=...) / page.rect が使うのは **回転後**（表示）の座標
+    同じ数値をそのまま clip に渡すと切り出す場所がずれるので、必ずここを通す。
+
+        box : (x0, y0, x1, y1) 回転前の座標（load() や get_drawings() と同じ系）
+        戻り : pymupdf.Rect（回転後）
+
+    逆向き（回転後 → 回転前）は page.derotation_matrix を使う。
+    """
+    import pymupdf
+    return pymupdf.Rect(pymupdf.Rect(*box) * page.rotation_matrix).normalize()
+
+
 if __name__ == '__main__':
     import sys
     segs, texts, rot = load(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 0)

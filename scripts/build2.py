@@ -20,7 +20,7 @@ COLS=[('ﾓｻﾞｲｸﾀｲﾙ',None,'ｺﾝｸﾘｰﾄ打放面','C','ﾓｻ
       ('ﾓﾙﾀﾙ塗り','防水型複層塗材E','ｺﾝｸﾘｰﾄ打放面','S','防水型複層塗材E'),
       ('ｺﾝｸﾘｰﾄ打放面','ﾌｯ素樹脂塗装(FUE)',None,'J','ｺﾝｸﾘｰﾄ打放面 ﾌｯ素樹脂塗装(FUE)'),
       ('ECP','仕上げなし',None,'J','ECP 仕上げなし')]
-TAIGAI={'J'}   # 手本で「診断対象外」の列
+TAIGAI={'J'}   # 手本で黄色（その他の主要な仕上）の列
 S=wb.create_sheet('集計表',0)
 _K=object()
 def cp(src,dst,value=_K):
@@ -73,7 +73,7 @@ last=row-1
 for j,c in enumerate(COLS):
     S.cell(5,3+j).value=f'=SUM({GL(3+j)}{first_data}:{GL(3+j)}{last})'
     if c[3] in TAIGAI:
-        S.cell(6,3+j).value='診断対象外'; S.cell(6,3+j).font=copy(T['J5'].font); S.cell(6,3+j).alignment=copy(T['J5'].alignment)
+        S.cell(6,3+j).value=None; S.cell(6,3+j).font=copy(T['J5'].font); S.cell(6,3+j).alignment=copy(T['J5'].alignment)
     S.merge_cells(start_row=5,start_column=3+j,end_row=5 if c[3] in TAIGAI else 6,end_column=3+j)
 S.cell(5,cTot).value=f'=SUM(C5:{GL(2+n)}5)'
 for rng in ['A1:A4','A5:A6']: S.merge_cells(rng)

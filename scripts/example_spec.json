@@ -7,7 +7,7 @@
    "main": "ﾓﾙﾀﾙ塗り",
    "surface": "防水型複層塗材E",
    "base": "ｺﾝｸﾘｰﾄ打放面",
-   "excluded": false
+   "other": false
   },
   {
    "key": "nt",
@@ -15,7 +15,7 @@
    "main": "二丁掛ﾀｲﾙ",
    "surface": "—",
    "base": "ｺﾝｸﾘｰﾄ打放面",
-   "excluded": false
+   "other": false
   },
   {
    "key": "uf",
@@ -23,7 +23,7 @@
    "main": "ｺﾝｸﾘｰﾄ打放面",
    "surface": "防水型複層塗材E",
    "base": "—",
-   "excluded": true
+   "other": true
   },
   {
    "key": "ecp",
@@ -31,7 +31,7 @@
    "main": "ECP",
    "surface": "仕上げなし",
    "base": "—",
-   "excluded": true
+   "other": true
   },
   {
    "key": "ku",
@@ -39,7 +39,7 @@
    "main": "ｹｲｶﾙ板",
    "surface": "EP",
    "base": "LGS下地",
-   "excluded": true
+   "other": true
   },
   {
    "key": "ut",
@@ -47,7 +47,7 @@
    "main": "ｺﾝｸﾘｰﾄ打放面",
    "surface": "外装薄塗材E",
    "base": "—",
-   "excluded": true
+   "other": true
   }
  ],
  "buildings": [

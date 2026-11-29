@@ -22,12 +22,12 @@ def D(a, n=1):
 
 
 COLS = [
-    dict(key='mf', part='外壁', main='ﾓﾙﾀﾙ塗り', surface='防水型複層塗材E', base='ｺﾝｸﾘｰﾄ打放面', excluded=False),
-    dict(key='nt', part='外壁', main='二丁掛ﾀｲﾙ', surface='—', base='ｺﾝｸﾘｰﾄ打放面', excluded=False),
-    dict(key='uf', part='外壁', main='ｺﾝｸﾘｰﾄ打放面', surface='防水型複層塗材E', base='—', excluded=True),
-    dict(key='ecp', part='外壁', main='ECP', surface='仕上げなし', base='—', excluded=True),
-    dict(key='ku', part='外部天井', main='ｹｲｶﾙ板', surface='EP', base='LGS下地', excluded=True),
-    dict(key='ut', part='外部天井', main='ｺﾝｸﾘｰﾄ打放面', surface='外装薄塗材E', base='—', excluded=True),
+    dict(key='mf', part='外壁', main='ﾓﾙﾀﾙ塗り', surface='防水型複層塗材E', base='ｺﾝｸﾘｰﾄ打放面', other=False),
+    dict(key='nt', part='外壁', main='二丁掛ﾀｲﾙ', surface='—', base='ｺﾝｸﾘｰﾄ打放面', other=False),
+    dict(key='uf', part='外壁', main='ｺﾝｸﾘｰﾄ打放面', surface='防水型複層塗材E', base='—', other=True),
+    dict(key='ecp', part='外壁', main='ECP', surface='仕上げなし', base='—', other=True),
+    dict(key='ku', part='外部天井', main='ｹｲｶﾙ板', surface='EP', base='LGS下地', other=True),
+    dict(key='ut', part='外部天井', main='ｺﾝｸﾘｰﾄ打放面', surface='外装薄塗材E', base='—', other=True),
 ]
 
 # ---------------- A.事務所棟（RC3F。1階だけ東に低層部 6.0m が付く。南面1階はタイル）
