@@ -1,8 +1,8 @@
 {
   "name": "gaiheki-shiage-sekisan",
   "displayName": "外壁仕上 数量積算",
-  "version": "1.0.0",
-  "description": "立面図（DXF/jww/CAD出力PDF）と外観写真から外壁仕上の数量を拾い、棟ごとの数量計算書と仕上集計表のExcelを作ります。公共建築数量積算基準（令和5年改定）に準拠。",
+  "version": "1.1.0",
+  "description": "各階平面図と立面図（DXF/jww/CAD出力PDF）から外壁・外部天井の仕上数量を面×階で拾い、数量計算書と仕上集計表のExcelを作ります。公共建築数量積算基準（令和5年改定）に準拠。",
   "author": {
     "name": "一般社団法人街と暮らし環境再生機構 (TERS)",
     "url": "https://github.com/ters-marketing"
@@ -10,5 +10,16 @@
   "homepage": "https://github.com/ters-marketing/gaiheki-shiage-sekisan",
   "repository": "https://github.com/ters-marketing/gaiheki-shiage-sekisan",
   "license": "MIT",
-  "keywords": ["quantity-takeoff", "estimating", "construction", "building-renovation", "bim", "claude", "claude-skills", "claude-code", "sekisan", "building-inspection"]
+  "keywords": [
+    "quantity-takeoff",
+    "estimating",
+    "construction",
+    "building-renovation",
+    "bim",
+    "claude",
+    "claude-skills",
+    "claude-code",
+    "sekisan",
+    "building-inspection"
+  ]
 }
