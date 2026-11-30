@@ -536,7 +536,7 @@ print(sk.fmt_bom(sk.qty(area - ded)))   # 内訳書表記
 
 #### DXF / jww を扱う場合のメモ
 
-- jw-cad出力のDXFはR12・Shift-JIS。アップロードで日本語がU+FFFD化けすることがある。その場合、同じ図面の `.jww` から文字を復元する
+- jw-cad出力のDXFはR12。**文字コードは図面によって違うので utf-8 → cp932 の順に試す**（UTF-8でcp932では読めない図面があった）。どちらでも日本語がU+FFFD化けするときは、同じ図面の `.jww` から文字を復元する
 - jwwの文字列はCString。旧形式はcp932、新形式（`JwwData.` 直後のバージョン ≥ 0x2BC）は `FF FE FF` ＋長さ＋UTF-16LE
 - DXFのTEXTとjwwの文字は同じ順序・同数。座標は `DXF = jww×100＋定数` の一次式で対応する（全件で誤差ゼロを確認してから使う）
 
