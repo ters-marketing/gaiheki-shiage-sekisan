@@ -1,7 +1,7 @@
 {
   "name": "gaiheki-shiage-sekisan",
   "displayName": "外壁仕上 数量積算",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "設計図書（DXF/jww/CAD出力PDF）から外壁・外部天井の仕上数量を拾い、数量計算書と仕上集計表のExcelを作ります。公共建築数量積算基準（令和5年改定）に準拠。",
   "author": {
     "name": "一般社団法人街と暮らし環境再生機構 (TERS)",

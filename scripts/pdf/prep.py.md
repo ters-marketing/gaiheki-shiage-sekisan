@@ -1,3 +1,8 @@
+# scripts/pdf/prep.py
+
+[参考コード] 検証案件で使った一品物。対象範囲・レイヤー名・ファイル名が前提になっており、そのままでは動かない。考え方を見るためのもので、図面ごとに書き直して使う。
+
+```python
 # -*- coding: utf-8 -*-
 # [参考コード] 検証案件で使った一品物。対象範囲・レイヤー名・ファイル名が前提になっており、
 # そのままでは動かない。考え方を見るためのもので、図面ごとに書き直して使う。
@@ -51,3 +56,4 @@ def split(segs):
         if s['w']==0.48 and o=='d' and s['kind']=='l' and l<8 and i not in poly: hatch.append(s); continue
         outline.append(s)
     return outline,hatch,leader
+```

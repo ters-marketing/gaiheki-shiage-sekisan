@@ -1,3 +1,8 @@
+# scripts/blank.py
+
+[参考コード] 検証案件で使った一品物。対象範囲・レイヤー名・ファイル名が前提になっており、そのままでは動かない。考え方を見るためのもので、図面ごとに書き直して使う。
+
+```python
 # -*- coding: utf-8 -*-
 # [参考コード] 検証案件で使った一品物。対象範囲・レイヤー名・ファイル名が前提になっており、
 # そのままでは動かない。考え方を見るためのもので、図面ごとに書き直して使う。
@@ -54,3 +59,4 @@ S.column_dimensions['C'].width=13; S.column_dimensions['D'].width=12; S.column_d
 S.freeze_panes='C7'
 wb.remove(T); S.title='集計表'
 wb.save('./out/仕上集計表_ひな形.xlsx')
+```

@@ -1,3 +1,8 @@
+# scripts/calc.py
+
+[参考コード] 検証案件で使った一品物。対象範囲・レイヤー名・ファイル名が前提になっており、そのままでは動かない。考え方を見るためのもので、図面ごとに書き直して使う。
+
+```python
 # -*- coding: utf-8 -*-
 # [参考コード] 検証案件で使った一品物。対象範囲・レイヤー名・ファイル名が前提になっており、
 # そのままでは動かない。考え方を見るためのもので、図面ごとに書き直して使う。
@@ -29,3 +34,4 @@ def region_breakdown(faces,K,target,hole_label):
     listed=sum(a*n for (l,a),n in holes.items())
     resid=round(gross-listed-net,2)
     return dict(gross=round(gross,2),net=round(net,2),holes=holes,resid=resid,npoly=len(polys))
+```

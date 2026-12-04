@@ -1,3 +1,8 @@
+# scripts/pipeline.py
+
+[参考コード] 検証案件で使った一品物。対象範囲・レイヤー名・ファイル名が前提になっており、そのままでは動かない。考え方を見るためのもので、図面ごとに書き直して使う。
+
+```python
 # -*- coding: utf-8 -*-
 # [参考コード] 検証案件で使った一品物。対象範囲・レイヤー名・ファイル名が前提になっており、
 # そのままでは動かない。考え方を見るためのもので、図面ごとに書き直して使う。
@@ -146,3 +151,4 @@ if __name__=='__main__':
                 print(n,it['view'],f"{it['text'][:24]:26}",it['mode'],it.get('group',''),f"総{it['gross']:8.2f} 開口{len(it['openings']):2}件 -{it['ded']:6.2f} 正味{it['net']:8.2f} 確度{it['conf']}")
             else: print(n,it['view'],f"{it['text'][:24]:26}",it['status'],it['reason'])
     json.dump(allres,open('./out/candidates.json','w'),ensure_ascii=False,default=float)
+```

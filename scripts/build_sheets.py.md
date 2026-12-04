@@ -1,3 +1,8 @@
+# scripts/build_sheets.py
+
+仕上集計表と数量計算書の組み立て（書式はひな形から複製）。**必須**。
+
+```python
 # -*- coding: utf-8 -*-
 """仕上集計表（集計表＋数量計算書）を、ひな形の書式を複製して組み立てる汎用ビルダー。
 
@@ -11,7 +16,7 @@ SKILL.md 手順7 の仕様どおりに作る:
 ・集計表の数値はすべて計算書シートへの =SUM 参照（値を直接入れない）
 
 使い方:
-    python build_sheets.py spec.json 出力.xlsx [ひな形.xlsx]
+    python build_sheets.py spec.json 出力.xlsx [ひな形.xlsx]   # ひな形省略時は make_template.py で生成
     （Pythonから） import build_sheets; build_sheets.build(spec_dict, '出力.xlsx')
 作ったら必ず xlsx スキルの recalc.py で再計算し、LibreOffice で画像にして書式を目で確かめる。
 
@@ -55,7 +60,18 @@ from openpyxl.styles import Alignment, Border, PatternFill, Side
 from openpyxl.utils import get_column_letter as CL
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+# ひな形は .xlsx を同梱できない配布形態があるため、既定では references/template_spec.json から
+# make_template.py で組み立てる。ひな形xlsxが手元にある（ユーザー添付など）ときはそれを優先する。
 TEMPLATE = os.path.join(HERE, '..', 'assets', '仕上集計表_ひな形.xlsx')
+
+
+def open_template(template=None):
+    path = template or TEMPLATE
+    if os.path.exists(path):
+        return load_workbook(path)
+    import make_template
+    return make_template.build_workbook()
 PART_ORDER = ['外壁', '外部天井']          # これ以外の部位はこの後ろに出現順で並ぶ
 YELLOW = 'FFFFFF00'
 QTY_FMT = '0.00;"▲ "0.00'
@@ -142,7 +158,7 @@ def build(spec, out, template=None):
     errs, unused = validate(spec)
     if errs:
         raise ValueError('spec の誤り:\n  ' + '\n  '.join(errs))
-    wb = load_workbook(template or TEMPLATE)
+    wb = open_template(template)
     su = wb['集計表']; tp = wb['計算書ひな形']
     # ひな形の列構成を読む: C列〜 が仕上列（1行目に部位名。外壁・外部天井などが並ぶこともある）、
     # 2行目に「合　計」がある列が合計列、その右が棟合計列。
@@ -411,3 +427,4 @@ if __name__ == '__main__':
     spec = json.load(open(sys.argv[1], encoding='utf-8'))
     info = build(spec, sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None)
     print(json.dumps(info, ensure_ascii=False, indent=1))
+```

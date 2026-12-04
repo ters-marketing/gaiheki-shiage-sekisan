@@ -1,3 +1,8 @@
+# scripts/leaders.py
+
+[参考コード] 検証案件で使った一品物。対象範囲・レイヤー名・ファイル名が前提になっており、そのままでは動かない。考え方を見るためのもので、図面ごとに書き直して使う。
+
+```python
 # -*- coding: utf-8 -*-
 # [参考コード] 検証案件で使った一品物。対象範囲・レイヤー名・ファイル名が前提になっており、
 # そのままでは動かない。考え方を見るためのもので、図面ごとに書き直して使う。
@@ -50,3 +55,4 @@ def best_leader(t, chains):
     b=tbox(t); c=[(L,p) for L,p in chains if any(is_diag(p[i],p[i+1]) for i in range(len(p)-1))]
     if not c: return None
     return min(c,key=lambda lp:dbox(lp[1][0],b))
+```

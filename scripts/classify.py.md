@@ -1,3 +1,8 @@
+# scripts/classify.py
+
+[参考コード] 検証案件で使った一品物。対象範囲・レイヤー名・ファイル名が前提になっており、そのままでは動かない。考え方を見るためのもので、図面ごとに書き直して使う。
+
+```python
 # -*- coding: utf-8 -*-
 # [参考コード] 検証案件で使った一品物。対象範囲・レイヤー名・ファイル名が前提になっており、
 # そのままでは動かない。考え方を見るためのもので、図面ごとに書き直して使う。
@@ -76,3 +81,4 @@ if __name__=='__main__':
         agg=collections.Counter()
         for r in res: agg[r['cls']]+=r['poly'].area*K
         print(n,vn,'hatch',HL,{k:round(v,1) for k,v in agg.items()}); print('   names',{k:dict(v) for k,v in names.items()})
+```

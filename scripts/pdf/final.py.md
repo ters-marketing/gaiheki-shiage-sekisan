@@ -1,3 +1,8 @@
+# scripts/pdf/final.py
+
+[参考コード] 検証案件で使った一品物。対象範囲・レイヤー名・ファイル名が前提になっており、そのままでは動かない。考え方を見るためのもので、図面ごとに書き直して使う。
+
+```python
 # -*- coding: utf-8 -*-
 # [参考コード] 検証案件で使った一品物。対象範囲・レイヤー名・ファイル名が前提になっており、
 # そのままでは動かない。考え方を見るためのもので、図面ごとに書き直して使う。
@@ -50,3 +55,4 @@ for n in ['D-5','D-6']:
         print(n,vn,{k:round(v,1) for k,v in OUT[(n,vn)]['areas'].items()},'笠木',[round(k['m'],2) if k['m'] else None for k in kas],
               'tags',sorted(set(t['tag'] for t in tags)))
 pickle.dump(OUT,open('./out/final.pkl','wb'))
+```

@@ -1,3 +1,8 @@
+# scripts/pdf/pdfgeo.py
+
+[参考コード] 検証案件で使った一品物。対象範囲・レイヤー名・ファイル名が前提になっており、そのままでは動かない。考え方を見るためのもので、図面ごとに書き直して使う。
+
+```python
 # -*- coding: utf-8 -*-
 # [参考コード] 検証案件で使った一品物。対象範囲・レイヤー名・ファイル名が前提になっており、
 # そのままでは動かない。考え方を見るためのもので、図面ごとに書き直して使う。
@@ -31,3 +36,4 @@ def load(name):
             s=''.join(sp['text'] for sp in l['spans']); bb=l['bbox']
             lines.append(dict(text=s,x0=bb[1],x1=bb[3],y0=bb[0],y1=bb[2],cx=(bb[1]+bb[3])/2,cy=(bb[0]+bb[2])/2,dir=l['dir']))
     return segs,words,lines
+```

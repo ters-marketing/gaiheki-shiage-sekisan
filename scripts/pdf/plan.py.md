@@ -1,3 +1,8 @@
+# scripts/pdf/plan.py
+
+各階平面図（CAD出力PDF）の汎用処理。**必須**。
+
+```python
 # -*- coding: utf-8 -*-
 """CAD出力PDF（ベクトル）の各階平面図から、外周の壁線と建具記号を通り芯座標で読む汎用部品。
 
@@ -301,3 +306,4 @@ if __name__ == '__main__':
     for side in 'SNEW':
         print(side, outer(w, side))
     print(marks(page, cal, box=box))
+```

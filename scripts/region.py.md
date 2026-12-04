@@ -1,3 +1,8 @@
+# scripts/region.py
+
+[参考コード] 検証案件で使った一品物。対象範囲・レイヤー名・ファイル名が前提になっており、そのままでは動かない。考え方を見るためのもので、図面ごとに書き直して使う。
+
+```python
 # -*- coding: utf-8 -*-
 # [参考コード] 検証案件で使った一品物。対象範囲・レイヤー名・ファイル名が前提になっており、
 # そのままでは動かない。考え方を見るためのもので、図面ごとに書き直して使う。
@@ -31,3 +36,4 @@ def faces(ents,bx,excl,snap=2.0):
 def face_at(fs,pt):
     P=Point(pt); c=[f for f in fs if f.contains(P)]
     return min(c,key=lambda f:f.area) if c else None
+```

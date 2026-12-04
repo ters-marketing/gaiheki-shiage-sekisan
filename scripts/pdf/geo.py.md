@@ -1,3 +1,8 @@
+# scripts/pdf/geo.py
+
+PDF立面図の汎用処理。**必須**。
+
+```python
 # -*- coding: utf-8 -*-
 """CAD出力PDF（ベクトル）から立面を拾うための汎用部品。
 
@@ -243,3 +248,4 @@ if __name__ == '__main__':
     print('線幅:', widths(segs).most_common(6))
     print('最長の水平線:', longest(segs, 'h'))
     print('最長の垂直線:', longest(segs, 'v'))
+```

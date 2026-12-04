@@ -32,7 +32,7 @@ description: "各階平面図・立面図（DXF/jww/CAD出力PDF）と外観写�
 16. **各階平面図が無いときは、対向する立面の座標対応で代用する。** 原則7のとおり平面図が最優先だが、支給が無いときは、南↔北・東↔西の通り芯記号から対応式（例 x北＝C−x南）を作り、両面の外形線の位置が一致するかを確かめる。一致すれば立面だけで各階の範囲を決めてよい。そのうえで、拾えないもの（外部天井、奥行き方向の面、隠れた面、付帯部と壁の区別）を報告に列挙する。
 
 ## 数量の根拠（公共建築数量積算基準 令和5年改定）
-同梱の `assets/公共建築数量積算基準_仕上抜粋.md` が外部仕上に関係する条文の抜粋、`assets/公共建築数量積算基準_令和5年改定.pdf` が原典。`scripts/sekisan.py` に判定を実装してある。迷ったら抜粋mdを読む。
+同梱の `references/公共建築数量積算基準_仕上抜粋.md` が外部仕上に関係する条文の抜粋。原典（国土交通省）のURLは `NOTICE.md` にある（PDFは同梱しない）。`scripts/sekisan.py` に判定を実装してある。迷ったら抜粋mdを読む。
 
 - **拾う範囲**：外部仕上は 屋根（屋上）／外部床／外壁／外部開口部／外部天井／ピロティ／バルコニー／外部階段／外部雑 に区分する（第5編第2章第1節2(2)）。**独立柱・壁付柱・壁付梁・開口部周囲の見込・パラペット笠木・手すり笠木は「外壁」に属する**。ここを落とすと外壁が小さく出る。
 - **開口部周囲の見込（抱き）**：外壁に属する。面積＝（建具の内法の周長のうち仕上がある辺）×見込幅。見込幅は外壁仕上面からサッシ枠外面までで、矩計図・建具詳細図・平面詳細図で読む。下辺に金属水切・窓台が付くときは上辺＋左右の3辺（w＋2h）、建具のない吹抜・開放部は4辺。**見込幅0.05m以下でその壁と同一主仕上のものは計測しない**（材種特則(8)）。見込はその開口がある面×階の、その壁と同じ仕上に入れる（上辺の見上げ部分も外部天井ではなく外壁）。`sekisan.reveal_area()`。
@@ -44,6 +44,33 @@ description: "各階平面図・立面図（DXF/jww/CAD出力PDF）と外観写�
 - **表面処理・仕上下地**の数量は、主仕上の数量による（別に拾わない）。
 - **端数処理**：計算の単位は小数第2位（第1編総則2(7)）。内訳書に載せるときは小数第1位、100以上は整数。
 - **適用基準は案件により異なる**。自治体工事では県の建築工事実務要覧等が優先されることがあるので、特記仕様書の「適用基準等」を確認し、報告で何に拠ったかを書く。
+
+## 準備：スクリプトを作業フォルダに書き出す（最初に1回）
+このスキルのコードは、配布の制約（スクリプト・xlsx・PDFを同梱できない）のため、`scripts/*.py.md` に**コードブロック入りのMarkdown**として入っている。実行する前に、次のコマンドで作業フォルダ `/home/claude/sekisan` に実際の `.py` として書き出す。`SKILL_DIR` はこの SKILL.md があるフォルダ。以降の `scripts/…`・`references/…` は、書き出した作業フォルダの中のパスを指す。
+
+```bash
+SKILL_DIR=<この SKILL.md があるフォルダ> WORK=/home/claude/sekisan python3 - <<'PY'
+import glob, os, re, shutil
+skill, work = os.environ['SKILL_DIR'], os.environ.get('WORK', '/home/claude/sekisan')
+for p in glob.glob(skill + '/scripts/**/*', recursive=True) + glob.glob(skill + '/references/*'):
+    if os.path.isdir(p):
+        continue
+    rel = os.path.relpath(p, skill)
+    if p.endswith('.py.md'):
+        f3 = chr(96) * 3  # コードブロックの囲み
+        code = re.search(f3 + r'python\n(.*)\n' + f3, open(p, encoding='utf-8').read(), re.S).group(1)
+        dst = os.path.join(work, rel[:-3])
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        open(dst, 'w', encoding='utf-8', newline='\n').write(code + '\n')
+    else:
+        dst = os.path.join(work, rel)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copy(p, dst)
+print('ready:', work)
+PY
+```
+
+書き出したあとは `cd /home/claude/sekisan` して、`python scripts/build_sheets.py …` のように実行する。依存は `pip install pymupdf shapely openpyxl matplotlib --break-system-packages`。
 
 ## 手順
 
@@ -113,9 +140,9 @@ description: "各階平面図・立面図（DXF/jww/CAD出力PDF）と外観写�
 - 建具開口部のシーリングは**建具の内法寸法に基づく周長**で拾う（材種特則(3)5）。建具と水切の間は計測対象外。`sekisan.seal_length()`。
 
 ### 7. 出力（仕上集計表フォーマット）
-**使うのは空のひな形「仕上集計表_ひな形.xlsx」**（数値・仕上名・棟名・タブ名をすべて消したもの）。ここから依頼内容に応じて組み立てる。
+**使うのは空のひな形「仕上集計表_ひな形.xlsx」**（数値・仕上名・棟名・タブ名をすべて消したもの）。xlsx自体は同梱せず、書式を `references/template_spec.json` に持ち、`scripts/make_template.py` が組み立てる（`build_sheets.py` はひな形の指定がなければ自動でこれを使う）。ここから依頼内容に応じて組み立てる。
 - **`scripts/build_sheets.py` を使う。** 面×階・部位別のデータ（仕上列の定義と、棟→計算書シート→階→仕上グループ→行）を JSON か dict で渡すと、以下の仕様どおりに書式を複製して組み立てる（入力見本: `scripts/example_spec.json`。記入例はこれから作ったもの）。手で組む場合も以下の仕様に従う。
-- ひな形の入手順: ①ユーザーが添付したひな形 ②スキル一式の assets/仕上集計表_ひな形.xlsx ③どちらもなければ下記の仕様どおりに新規作成する。
+- ひな形の入手順: ①ユーザーが添付したひな形（`build_sheets.py` の第3引数に渡す。自社書式を恒久的に使うなら `scripts/dump_template.py` で `references/template_spec.json` に変換する） ②`references/template_spec.json` から `make_template.py` で生成したもの（既定） ③どちらも使えなければ下記の仕様どおりに新規作成する。
 - ひな形の構成:
   - 「集計表」: 見出し1〜6行、仕上列は空の列が部位ごとに1列ずつ（C列＝外壁、D列＝外部天井。1行目に部位名）、2行目に「合　計」とある列が合計列、その右が棟合計列。棟ブロックは「（符号.棟名）」＋南面/北面/西面/東面外壁の1つ（7〜11行）、凡例行。仕上列の書式は部位名が一致する列から複製する（`build_sheets.py` はこの構成を自動で読む）。
   - 「計算書ひな形」: 計算書1面分の空の書式（見出しと「合　計」行のみ）。
@@ -168,20 +195,22 @@ description: "各階平面図・立面図（DXF/jww/CAD出力PDF）と外観写�
 - 集計表の各棟合計と、各計算書の合計が一致することを確認する（仕上の列が集計表にない項目を作らない）。
 - 範囲判定の画像（各階平面に面ごとの外周範囲を色分けして描いたもの、立面ごとに仕上を色分けし引出線先端と凡例記号・面積を表示したもの）と、写真照合の画像を一緒に渡す。
 
-## 同梱ファイル（スキル一式のzipを使う場合）
+## 同梱ファイル
+コードは `scripts/*.py.md`（コードブロック入りMarkdown）、データは JSON と Markdown。xlsx・PDF・`.py` は同梱しない。使うときは「準備」の手順で作業フォルダに書き出す。
 
-### assets/
-- `仕上集計表_ひな形.xlsx`：空のひな形（**出力はこれから組み立てる**）
-- `仕上集計表_記入例_2棟.xlsx`：2棟分の完成例（面×階、外壁／外部天井を分けた集計、階ごとの小計。書式の確認用。棟名・寸法は架空。`scripts/make_example.py` で再生成できる）
-- `公共建築数量積算基準_仕上抜粋.md`：外部仕上に関係する条文の抜粋（まずこれを読む）
-- `公共建築数量積算基準_令和5年改定.pdf`：原典（国土交通省大臣官房官庁営繕部）。条文を確認するとき
+### references/
+- `公共建築数量積算基準_仕上抜粋.md`：外部仕上に関係する条文の抜粋（まずこれを読む。原典のURLは `NOTICE.md`）
+- `template_spec.json`：空のひな形（集計表・計算書ひな形の2枚）の書式仕様。`scripts/make_template.py` が xlsx に組み立てる（**出力はこれから組み立てる**）
 
 ### scripts/
-- `sekisan.py`：**積算基準の判定**（0.5㎡欠除判定、端数処理、内訳書の丸め、外部仕上の区分と帰属、シール長さ）。拾いの最後にこれを通す
-- `build_sheets.py`：**仕上集計表と数量計算書の組み立て**（手順7の仕様。部位別の列と小計列、面×階の行、階ごとの小計、書式の複製、=SUM参照）。入力見本 `example_spec.json`、記入例の生成 `make_example.py`
-- `pdf/plan.py`：**各階平面図の汎用処理**（通り芯記号からの原点・縮尺、太線の壁線を通り芯座標で取得、面ごとの外側の壁線、建具記号の面への割付け、範囲判定図）
-- `pdf/geo.py`：**PDF立面図の汎用処理**（線の読み込み、回転の自動判定、`clip_rect()` による回転後クリップ矩形への変換、寸法線からの縮尺逆算と交差検証、面の生成、外形の抽出、確認用の作図）。案件固有の情報を含まない
-- その他（`blank.py` `build2.py`（旧形式の集計表。使わない） `calc.py` `classify.py` `dxfparse.py` `jwwtext.py` `leaders.py` `pipeline.py` `region.py` `sheet.py` `pdf/analyze.py` `pdf/final.py` `pdf/pdfgeo.py` `pdf/prep.py`）：検証で使った**参考コード**。そのままでは動かない。図面ごとに `views.py` の立面範囲やレイヤー名を書いて使う
+- `sekisan.py.md`：**積算基準の判定**（0.5㎡欠除判定、端数処理、内訳書の丸め、外部仕上の区分と帰属、シール長さ）。拾いの最後にこれを通す
+- `build_sheets.py.md`：**仕上集計表と数量計算書の組み立て**（手順7の仕様。部位別の列と小計列、面×階の行、階ごとの小計、書式の複製、=SUM参照）。入力見本 `example_spec.json`
+- `make_template.py.md`：`references/template_spec.json` から空のひな形xlsxを生成（`build_sheets.py` が自動で呼ぶ。単体でも `python scripts/make_template.py ひな形.xlsx`）
+- `dump_template.py.md`：ひな形xlsxを `template_spec.json` に変換（自社書式への差し替え用）
+- `make_example.py.md`：記入例（架空の2棟）のxlsxを `example_spec.json` から再生成。書式の確認用で、棟名・寸法は架空
+- `pdf/plan.py.md`：**各階平面図の汎用処理**（通り芯記号からの原点・縮尺、太線の壁線を通り芯座標で取得、面ごとの外側の壁線、建具記号の面への割付け、範囲判定図）
+- `pdf/geo.py.md`：**PDF立面図の汎用処理**（線の読み込み、回転の自動判定、`clip_rect()` による回転後クリップ矩形への変換、寸法線からの縮尺逆算と交差検証、面の生成、外形の抽出、確認用の作図）。案件固有の情報を含まない
+- その他（`blank.py` `build2.py`（旧形式の集計表。使わない） `calc.py` `classify.py` `dxfparse.py` `jwwtext.py` `leaders.py` `pipeline.py` `region.py` `sheet.py` `views.py` `pdf/analyze.py` `pdf/final.py` `pdf/pdfgeo.py` `pdf/prep.py`、いずれも `.py.md`）：検証で使った**参考コード**。そのままでは動かない。図面ごとに `views.py` の立面範囲やレイヤー名を書いて使う
 
 ## 報告で必ず伝えること
 - 棟ごとの面×階の表（外壁・外部天井を分け、各部位の中で仕上別㎡）と棟合計。**塔屋の行があることを確かめる**（原則14）。

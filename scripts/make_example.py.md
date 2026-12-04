@@ -1,8 +1,13 @@
+# scripts/make_example.py
+
+記入例（架空の2棟）のxlsxを `example_spec.json` から再生成する。書式の確認用。
+
+```python
 # -*- coding: utf-8 -*-
-"""assets/仕上集計表_記入例_2棟.xlsx と scripts/example_spec.json を作る（架空の2棟）。
+"""仕上集計表_記入例_2棟.xlsx（出力先は引数、省略時はカレント）と scripts/example_spec.json を作る（架空の2棟）。
 棟名・寸法・建具はすべて例示用の架空のもの。build_sheets.py の入力の書き方の見本を兼ねる。
 
-    python scripts/make_example.py
+    python scripts/make_example.py [出力.xlsx]
 """
 import json
 import os
@@ -156,5 +161,6 @@ SPEC = dict(
 if __name__ == '__main__':
     json.dump(SPEC, open(os.path.join(HERE, 'example_spec.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
-    out = os.path.join(HERE, '..', 'assets', '仕上集計表_記入例_2棟.xlsx')
+    out = sys.argv[1] if len(sys.argv) > 1 else '仕上集計表_記入例_2棟.xlsx'
     print(build_sheets.build(SPEC, out))
+```

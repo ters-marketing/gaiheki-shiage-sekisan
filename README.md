@@ -372,7 +372,7 @@ Excelの集計表の棟合計と、各面の計算書シートの合計が一致
 
 ## この基準に沿って拾っています
 
-「公共建築数量積算基準（令和5年改定）」（国土交通省）の次のルールが自動で適用されます。`assets/公共建築数量積算基準_仕上抜粋.md` に該当条文をまとめてあります。
+「公共建築数量積算基準（令和5年改定）」（国土交通省）の次のルールが自動で適用されます。`references/公共建築数量積算基準_仕上抜粋.md` に該当条文をまとめてあります。
 
 | ルール | 内容 |
 |---|---|
@@ -434,19 +434,20 @@ Excelの集計表の棟合計と、各面の計算書シートの合計が一致
 gaiheki-shiage-sekisan/
 ├── SKILL.md                                   Claudeが読む手順書（本体）
 ├── README.md                                  このファイル
-├── assets/
-│   ├── 仕上集計表_ひな形.xlsx                  出力に使う空のひな形
-│   ├── 仕上集計表_記入例_2棟.xlsx              完成例（面×階・外壁／外部天井別。架空の2棟）
+├── references/
 │   ├── 公共建築数量積算基準_仕上抜粋.md        拾いに使う条文のまとめ
-│   └── 公共建築数量積算基準_令和5年改定.pdf    基準書全文（国土交通省）
-└── scripts/                                   Claudeが使う計算用スクリプト
-    ├── build_sheets.py                        仕上集計表と数量計算書を組み立てる
-    ├── example_spec.json / make_example.py    build_sheets.py の入力見本（記入例の元データ）
-    ├── sekisan.py                             積算基準のルール
-    └── pdf/plan.py, pdf/geo.py                各階平面図・立面図のPDFを読む部品
+│   └── template_spec.json                     出力に使う空のひな形（書式仕様。xlsxはここから生成）
+└── scripts/                                   Claudeが使う計算用スクリプト（.py.md＝コードブロック入りMarkdown）
+    ├── build_sheets.py.md                     仕上集計表と数量計算書を組み立てる
+    ├── make_template.py.md / dump_template.py.md   ひな形の生成／自社ひな形xlsxの取り込み
+    ├── example_spec.json / make_example.py.md build_sheets.py の入力見本（記入例の元データ）
+    ├── sekisan.py.md                          積算基準のルール
+    └── pdf/plan.py.md, pdf/geo.py.md          各階平面図・立面図のPDFを読む部品
 ```
 
-**集計表のひな形を自社の書式に差し替えたい場合**は、`assets/仕上集計表_ひな形.xlsx` を自社のものに置き換えてください。Claudeはその書式（罫線・フォント・塗り）をコピーして出力します。列や行が増えても、追加分にもひな形の書式を複製します。あるいは、依頼時にひな形のExcelを添付しても構いません。
+プラグインディレクトリ（Verified organization以外）は `.py`・`.xlsx`・`.pdf` を同梱できないため、コードはMarkdownのコードブロック、ひな形は書式仕様のJSONで持っています。Claudeは作業の最初に、コードブロックを作業フォルダへ `.py` として書き出してから実行します（手順は `SKILL.md` の「準備」）。基準書の原典PDFは同梱せず、`NOTICE.md` の出典URLを参照してください。
+
+**集計表のひな形を自社の書式に差し替えたい場合**は、自社のひな形Excel（シート名は「集計表」「計算書ひな形」）を依頼時に添付してください。Claudeはその書式（罫線・フォント・塗り）をコピーして出力します。列や行が増えても、追加分にもひな形の書式を複製します。恒久的に差し替えるなら、`scripts/dump_template.py` で `references/template_spec.json` に変換します。
 
 ---
 
@@ -480,7 +481,7 @@ print(plan.outer(w, 'S', skip=(-1199,)))                     # 南面の外壁�
 面×階・部位別のデータ（JSON または dict）から、ひな形の書式を複製して集計表と数量計算書を作ります。集計表の数値はすべて計算書への `=SUM` 参照、計算書は階ごとの小計＋合計（小計の和）。入力の書き方は `scripts/example_spec.json`（記入例の元データ）を見てください。
 
 ```
-python scripts/build_sheets.py scripts/example_spec.json 出力.xlsx
+python scripts/build_sheets.py scripts/example_spec.json 出力.xlsx   # ひな形は自動生成
 ```
 
 ### `scripts/pdf/geo.py` — CAD出力PDFの汎用部品
@@ -550,8 +551,7 @@ print(sk.fmt_bom(sk.qty(area - ded)))   # 内訳書表記
 
 ### 国土交通省のコンテンツ
 
-- `assets/公共建築数量積算基準_令和5年改定.pdf`
-- `assets/公共建築数量積算基準_仕上抜粋.md`（上記を編集・加工したもの）
+- `references/公共建築数量積算基準_仕上抜粋.md`（原典を編集・加工したもの。原典PDFは同梱していません）
 
 出典：「公共建築数量積算基準（令和5年改定）」（国土交通省大臣官房官庁営繕部）
 https://www.mlit.go.jp/common/001178206.pdf
@@ -564,12 +564,12 @@ https://www.mlit.go.jp/link.html ／ https://www.digital.go.jp/resources/open_da
 
 ### 本リポジトリのコード・文書
 
-`SKILL.md`、`README.md`、`scripts/`、`assets/仕上集計表_*.xlsx` は **MIT License** です。著作権表示を残していただければ、改変・商用利用・再配布のいずれも自由です。
+`SKILL.md`、`README.md`、`scripts/`、`references/template_spec.json` は **MIT License** です。著作権表示を残していただければ、改変・商用利用・再配布のいずれも自由です。
 
 - 全文：[`LICENSE`](LICENSE)
 - ファイルごとの扱い：[`NOTICE.md`](NOTICE.md)
 
-`assets/仕上集計表_記入例_2棟.xlsx` の棟名・符号・寸法は例示用の架空のものです。
+`scripts/example_spec.json`（と、それから再生成する記入例）の棟名・符号・寸法は例示用の架空のものです。
 
 ---
 
