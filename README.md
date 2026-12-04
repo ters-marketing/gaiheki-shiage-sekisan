@@ -1,4 +1,4 @@
-# 外壁仕上 数量積算スキル（gaiheki-shiage-sekisan）
+# 外部仕上 数量積算スキル（gaiheki-shiage-sekisan）
 
 **各階平面図と立面図のPDFを渡すと、外壁・外部天井（軒裏・上裏）の数量を「面×階」で拾い、Excelにまとめてくれる Claude のスキルです。**
 
