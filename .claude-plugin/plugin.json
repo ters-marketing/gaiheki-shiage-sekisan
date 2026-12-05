@@ -9,6 +9,7 @@
   },
   "homepage": "https://github.com/ters-marketing/gaiheki-shiage-sekisan",
   "repository": "https://github.com/ters-marketing/gaiheki-shiage-sekisan",
+  "icon": "https://github.com/ters-marketing/gaiheki-shiage-sekisan/blob/main/shiage-sekisan.png",
   "license": "MIT",
   "keywords": [
     "quantity-takeoff",
