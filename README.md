@@ -2,7 +2,7 @@
 
 **各階平面図と立面図のPDFを渡すと、外壁・外部天井（軒裏・上裏）の数量を「面×階」で拾い、Excelにまとめてくれる Claude のスキルです。**
 
-![header]("https://github.com/ters-marketing/gaiheki-shiage-sekisan/blob/main/header.png")
+![header](https://github.com/ters-marketing/gaiheki-shiage-sekisan/blob/main/header.png)
 
 外壁改修・修繕の見積、長期修繕計画、調査範囲の確認など、図面から面積を拾う作業を自動化します。拾い方のルールは国土交通省の「公共建築数量積算基準（令和5年改定）」に合わせてあります。
 
