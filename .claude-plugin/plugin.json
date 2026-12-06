@@ -5,9 +5,9 @@
   "description": "設計図書を渡すと、外壁・外部天井の数量を拾い、Excelで仕上集計表にまとめてくれる Claude のスキルです。各外壁面ごとの数量計算書もついているので、数量計算書をもとにユーザーは集計結果の検証を行うだけで外部仕上積算が可能となります。公共建築数量積算基準に準拠。",
   "author": {
     "name": "一般社団法人街と暮らし環境再生機構",
-    "url": "https://github.com/ters-marketing"
+    "url": "https://www.ters.or.jp"
   },
-  "homepage": "https://github.com/ters-marketing/gaiheki-shiage-sekisan",
+  "homepage": "https://ters-marketing.github.io/gaiheki-shiage-sekisan-verification/",
   "repository": "https://github.com/ters-marketing/gaiheki-shiage-sekisan",
   "icon": "https://raw.githubusercontent.com/ters-marketing/gaiheki-shiage-sekisan-verification/main/image/shiage-sekisan.png",
   "license": "MIT",
