@@ -61,7 +61,6 @@ claude plugin install gaiheki-shiage-sekisan --marketplace ters-marketing/gaihek
 
 - [**詳細ドキュメント**](https://github.com/ters-marketing/gaiheki-shiage-sekisan-verification/blob/main/gaiheki-shiage-sekisan-README.md)
 - [**検証結果**](https://ters-marketing.github.io/gaiheki-shiage-sekisan-verification/) — 実案件での検証を順に公開しています
-- [**参考コード**](https://github.com/ters-marketing/gaiheki-shiage-sekisan-verification/tree/main/scripts) — 検証で使った一品物のコード。そのままでは動きません
 
 設計上の制約は [DESIGN.md](DESIGN.md) を参照してください。
 

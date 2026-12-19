@@ -61,8 +61,8 @@ from openpyxl.utils import get_column_letter as CL
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-# ひな形は .xlsx を同梱できない配布形態があるため、既定では references/template_spec.json から
-# make_template.py で組み立てる。ひな形xlsxが手元にある（ユーザー添付など）ときはそれを優先する。
+# ひな形xlsxが手元にある（ユーザー添付など）ときはそれを使う。
+# ない場合は手順7の仕様どおりに新規作成する。
 TEMPLATE = os.path.join(HERE, '..', 'assets', '仕上集計表_ひな形.xlsx')
 
 
@@ -70,8 +70,8 @@ def open_template(template=None):
     path = template or TEMPLATE
     if os.path.exists(path):
         return load_workbook(path)
-    import make_template
-    return make_template.build_workbook()
+    raise FileNotFoundError(
+        'ひな形xlsxがありません。手順7の仕様どおりに新規作成してください。')
 PART_ORDER = ['外壁', '外部天井']          # これ以外の部位はこの後ろに出現順で並ぶ
 YELLOW = 'FFFFFF00'
 QTY_FMT = '0.00;"▲ "0.00'
