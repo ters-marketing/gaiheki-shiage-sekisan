@@ -101,7 +101,7 @@ print('ready:', work)
 PY
 ```
 
-書き出したあとは `cd /home/claude/sekisan` して、`python scripts/build_sheets.py …` のように実行する。依存は `pip install pymupdf shapely openpyxl matplotlib --break-system-packages`。
+書き出したあとは `cd /home/claude/sekisan` して、`scripts/build_sheets.py …` を Python 3 で実行する。依存は `pip install pymupdf shapely openpyxl matplotlib --break-system-packages`。
 
 ## 手順
 
@@ -244,7 +244,7 @@ PY
 ### scripts/
 - `sekisan.py.md`：**積算基準の判定**（基本寸法の取り方＝壁長さ・根回り、0.5㎡／0.5mの欠除判定、凹凸・仕上代、端数処理、内訳書の丸め、外部仕上の区分と帰属、見込・パラペット・笠木・シール長さ）。拾いの最後にこれを通す
 - `build_sheets.py.md`：**仕上集計表と数量計算書の組み立て**（手順7の仕様。部位別の列と小計列、面×階の行、階ごとの小計、書式の複製、=SUM参照）。入力見本 `example_spec.json`
-- `make_template.py.md`：`references/template_spec.json` から空のひな形xlsxを生成（`build_sheets.py` が自動で呼ぶ。単体でも `python scripts/make_template.py ひな形.xlsx`）
+- `make_template.py.md`：`references/template_spec.json` から空のひな形xlsxを生成（`build_sheets.py` が自動で呼ぶ。単体でも `scripts/make_template.py ひな形.xlsx` の形で実行できる）
 - `dump_template.py.md`：ひな形xlsxを `template_spec.json` に変換（自社書式への差し替え用）
 - `make_example.py.md`：記入例（架空の2棟）のxlsxを `example_spec.json` から再生成。書式の確認用で、棟名・寸法は架空
 - `pdf/plan.py.md`：**各階平面図の汎用処理**（通り芯記号からの原点・縮尺、太線の壁線を通り芯座標で取得、面ごとの外側の壁線、建具記号の面への割付け、範囲判定図）

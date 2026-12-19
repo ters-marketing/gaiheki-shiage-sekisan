@@ -7,7 +7,7 @@
 """ひな形の .xlsx を template_spec.json（make_template.py の入力）に書き出す。
 
 自社の書式に差し替えたいときや、ひな形の見た目を変えたときに使う:
-    python dump_template.py 自社ひな形.xlsx ../references/template_spec.json
+    dump_template.py 自社ひな形.xlsx ../references/template_spec.json   # Python 3 で実行
 シート名は「集計表」と「計算書ひな形」にしておくこと（build_sheets.py がこの2枚を読む）。
 """
 import json

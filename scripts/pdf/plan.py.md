@@ -290,7 +290,7 @@ def plot(w, png, faces=None, marks_=None, title='', figsize=(16, 9), dpi=130):
 
 
 if __name__ == '__main__':
-    # 例: python plan.py 図面.pdf 15 "1:0,9:8000,10:16400,11:24800" "A:0,B:7500" -2000 56000 -3000 13000
+    # 例: plan.py 図面.pdf 15 "1:0,9:8000,10:16400,11:24800" "A:0,B:7500" -2000 56000 -3000 13000
     import sys
     path, pno = sys.argv[1], int(sys.argv[2])
     xg = {k: float(v) for k, v in (s.split(':') for s in sys.argv[3].split(','))}

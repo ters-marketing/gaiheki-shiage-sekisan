@@ -7,7 +7,7 @@
 """仕上集計表_記入例_2棟.xlsx（出力先は引数、省略時はカレント）と scripts/example_spec.json を作る（架空の2棟）。
 棟名・寸法・建具はすべて例示用の架空のもの。build_sheets.py の入力の書き方の見本を兼ねる。
 
-    python scripts/make_example.py [出力.xlsx]
+    scripts/make_example.py [出力.xlsx]   # Python 3 で実行
 """
 import json
 import os

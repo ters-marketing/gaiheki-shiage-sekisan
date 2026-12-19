@@ -517,7 +517,7 @@ print(plan.outer(w, 'S', skip=(-1199,)))                     # 南面の外壁�
 面×階・部位別のデータ（JSON または dict）から、ひな形の書式を複製して集計表と数量計算書を作ります。集計表の数値はすべて計算書への `=SUM` 参照、計算書は階ごとの小計＋合計（小計の和）。入力の書き方は `scripts/example_spec.json`（記入例の元データ）を見てください。
 
 ```
-python scripts/build_sheets.py scripts/example_spec.json 出力.xlsx   # ひな形は自動生成
+scripts/build_sheets.py scripts/example_spec.json 出力.xlsx   # Python 3 で実行。ひな形は自動生成
 ```
 
 ### `scripts/pdf/geo.py` — CAD出力PDFの汎用部品

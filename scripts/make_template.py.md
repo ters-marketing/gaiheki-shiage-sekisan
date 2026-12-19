@@ -9,7 +9,7 @@
 プラグインディレクトリ（Verified organization以外）は .xlsx を同梱できないため、
 ひな形はJSON仕様で持ち、必要なときにこのコードで組み立てる。
 使い方:
-    python make_template.py 出力.xlsx [template_spec.json]
+    make_template.py 出力.xlsx [template_spec.json]   # Python 3 で実行
     （Pythonから） import make_template; wb = make_template.build_workbook()
 """
 import json, os, sys

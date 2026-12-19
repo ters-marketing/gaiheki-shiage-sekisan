@@ -16,7 +16,7 @@ SKILL.md 手順7 の仕様どおりに作る:
 ・集計表の数値はすべて計算書シートへの =SUM 参照（値を直接入れない）
 
 使い方:
-    python build_sheets.py spec.json 出力.xlsx [ひな形.xlsx]   # ひな形省略時は make_template.py で生成
+    build_sheets.py spec.json 出力.xlsx [ひな形.xlsx]   # Python 3 で実行。ひな形省略時は make_template.py で生成
     （Pythonから） import build_sheets; build_sheets.build(spec_dict, '出力.xlsx')
 作ったら必ず xlsx スキルの recalc.py で再計算し、LibreOffice で画像にして書式を目で確かめる。
 
