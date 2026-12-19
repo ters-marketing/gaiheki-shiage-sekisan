@@ -112,7 +112,7 @@ pip install pymupdf shapely openpyxl matplotlib --break-system-packages
 
 ### 1. 入力の確認と前処理
 - **【最初に】図面リストを最終頁まで通し、仕上の詳細図（「○○詳細図」「外壁塗装詳細図」等のシート）があれば、立面・平面を測る前に読む（原則21）。** 読み取るのは4つ。①部材ごとの断面＝外面・天端・内面の別と各寸法（立上り、パラペット、手すり壁、腰壁、庇、スラブ小口、基礎巾木）②面ごとの仕上記号（同じ部材でも面で記号が変わる）③扉・建具の内法寸法（玄関扉・PS扉・点検口・物置扉など、建具表に載らないものがある）④「内部は施工対象外」「見えがかり面のみ塗装」といった対象外注記。ここで作った**拾う面のリスト**が、そのまま手順6の拾い漏れチェックの項目になる。詳細図が無いときは矩計図で代用し、無いことを要確認に書く。
-- DXF（jw-cad出力）: **汎用部品はない。`dxfparse.py` はR12のエンティティを読むだけの参考コードなので、壁線の抽出・面の生成は図面ごとに書く。** R12。**文字コードは図面によって違う。utf-8 → cp932 の順に試し、通ったほうを使う**（検証5はUTF-8でcp932では読めなかった）。どちらでも日本語がU+FFFD化けするときは、同じ図面の .jww から文字を復元する。
+- DXF（jw-cad出力）: **汎用部品はない。参考コードの置き場にあるDXF読み込みはR12のエンティティを読むだけのものなので、壁線の抽出・面の生成は図面ごとに書く。** R12。**文字コードは図面によって違う。utf-8 → cp932 の順に試し、通ったほうを使う**（検証5はUTF-8でcp932では読めなかった）。どちらでも日本語がU+FFFD化けするときは、同じ図面の .jww から文字を復元する。
   - jwwの文字列はCString。旧形式はcp932、新形式（JwwData. の直後のバージョン ≥ 0x2BC）は FF FE FF＋長さ＋UTF-16LE。
   - フォント名（ＭＳ ゴシック等）のCStringの直後が文字本体。フォント名の68バイト前に始点X,Y（double、用紙mm）。
   - DXFのTEXTとjwwの文字は同じ順序・同数。座標は DXF = jww×100＋定数 の一次式で対応（全件で誤差ゼロを確認してから使う）。
@@ -182,8 +182,8 @@ pip install pymupdf shapely openpyxl matplotlib --break-system-packages
 
 ### 7. 出力（仕上集計表フォーマット）
 **使うのは空のひな形「仕上集計表_ひな形.xlsx」**（数値・仕上名・棟名・タブ名をすべて消したもの）。xlsx自体は同梱せず、書式を `references/template_spec.json` に持ち、`scripts/make_template.py` が組み立てる（`build_sheets.py` はひな形の指定がなければ自動でこれを使う）。ここから依頼内容に応じて組み立てる。
-- **`scripts/build_sheets.py` を使う。** 面×階・部位別のデータ（仕上列の定義と、棟→計算書シート→階→仕上グループ→行）を JSON か dict で渡すと、以下の仕様どおりに書式を複製して組み立てる（入力見本: `scripts/example_spec.json`。記入例はこれから作ったもの）。手で組む場合も以下の仕様に従う。
-- ひな形の入手順: ①ユーザーが添付したひな形（`build_sheets.py` の第3引数に渡す。自社書式を恒久的に使うなら `scripts/dump_template.py` で `references/template_spec.json` に変換する） ②`references/template_spec.json` から `make_template.py` で生成したもの（既定） ③どちらも使えなければ下記の仕様どおりに新規作成する。
+- **`scripts/build_sheets.py` を使う。** 面×階・部位別のデータ（仕上列の定義と、棟→計算書シート→階→仕上グループ→行）を JSON か dict で渡すと、以下の仕様どおりに書式を複製して組み立てる（入力見本は参考コードの置き場にある `example_spec.json`。記入例はこれから作ったもの）。手で組む場合も以下の仕様に従う。
+- ひな形の入手順: ①ユーザーが添付したひな形（`build_sheets.py` の第3引数に渡す。自社書式を恒久的に使うなら、参考コードの置き場にある変換用のコードで `references/template_spec.json` に変換する） ②`references/template_spec.json` から `make_template.py` で生成したもの（既定） ③どちらも使えなければ下記の仕様どおりに新規作成する。
 - ひな形の構成:
   - 「集計表」: 見出し1〜6行、仕上列は空の列が部位ごとに1列ずつ（C列＝外壁、D列＝外部天井。1行目に部位名）、2行目に「合　計」とある列が合計列、その右が棟合計列。棟ブロックは「（符号.棟名）」＋南面/北面/西面/東面外壁の1つ（7〜11行）、凡例行。仕上列の書式は部位名が一致する列から複製する（`build_sheets.py` はこの構成を自動で読む）。
   - 「計算書ひな形」: 計算書1面分の空の書式（見出しと「合　計」行のみ）。
@@ -248,13 +248,12 @@ pip install pymupdf shapely openpyxl matplotlib --break-system-packages
 
 ### scripts/
 - `sekisan.py.md`：**積算基準の判定**（基本寸法の取り方＝壁長さ・根回り、0.5㎡／0.5mの欠除判定、凹凸・仕上代、端数処理、内訳書の丸め、外部仕上の区分と帰属、見込・パラペット・笠木・シール長さ）。拾いの最後にこれを通す
-- `build_sheets.py.md`：**仕上集計表と数量計算書の組み立て**（手順7の仕様。部位別の列と小計列、面×階の行、階ごとの小計、書式の複製、=SUM参照）。入力見本 `example_spec.json`
+- `build_sheets.py.md`：**仕上集計表と数量計算書の組み立て**（手順7の仕様。部位別の列と小計列、面×階の行、階ごとの小計、書式の複製、=SUM参照）。入力見本は上記の置き場の `example_spec.json`
 - `make_template.py.md`：`references/template_spec.json` から空のひな形xlsxを生成（`build_sheets.py` が自動で呼ぶ。単体でも `scripts/make_template.py ひな形.xlsx` の形で実行できる）
-- `dump_template.py.md`：ひな形xlsxを `template_spec.json` に変換（自社書式への差し替え用）
-- `make_example.py.md`：記入例（架空の2棟）のxlsxを `example_spec.json` から再生成。書式の確認用で、棟名・寸法は架空
 - `pdf/plan.py.md`：**各階平面図の汎用処理**（通り芯記号からの原点・縮尺、太線の壁線を通り芯座標で取得、面ごとの外側の壁線、建具記号の面への割付け、範囲判定図）
 - `pdf/geo.py.md`：**PDF立面図の汎用処理**（線の読み込み、回転の自動判定、`clip_rect()` による回転後クリップ矩形への変換、寸法線からの縮尺逆算と交差検証、面の生成、外形の抽出、確認用の作図）。案件固有の情報を含まない
-- その他（`blank.py` `build2.py`（旧形式の集計表。使わない） `calc.py` `classify.py` `dxfparse.py` `jwwtext.py` `leaders.py` `pipeline.py` `region.py` `sheet.py` `views.py` `pdf/analyze.py` `pdf/final.py` `pdf/pdfgeo.py` `pdf/prep.py`、いずれも `.py.md`）：検証で使った**参考コード**。そのままでは動かない。図面ごとに `views.py` の立面範囲やレイヤー名を書いて使う
+- **検証で使った参考コード**（ひな形の変換・記入例の再生成、DXF/jwwの読み込み、分類・引出線・立面範囲、PDFの下調べなど）は、このスキルには同梱していない。そのままでは動かない一品物なので、必要なときだけ次の置き場から参照する。
+  https://github.com/ters-marketing/gaiheki-shiage-sekisan-verification/tree/main/scripts
 
 ## 報告で必ず伝えること
 - 棟ごとの面×階の表（外壁・外部天井を分け、各部位の中で仕上別㎡）と棟合計。**塔屋の行があることを確かめる**（原則14）。
