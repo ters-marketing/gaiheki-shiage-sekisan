@@ -101,7 +101,12 @@ print('ready:', work)
 PY
 ```
 
-書き出したあとは `cd /home/claude/sekisan` して、`scripts/build_sheets.py …` を Python 3 で実行する。依存は `pip install pymupdf shapely openpyxl matplotlib --break-system-packages`。
+書き出したあとは作業ディレクトリに移動し、集計表の組み立てを Python 3 で実行する。依存パッケージの導入は次のとおり。
+
+```bash
+cd /home/claude/sekisan
+pip install pymupdf shapely openpyxl matplotlib --break-system-packages
+```
 
 ## 手順
 
@@ -111,7 +116,7 @@ PY
   - jwwの文字列はCString。旧形式はcp932、新形式（JwwData. の直後のバージョン ≥ 0x2BC）は FF FE FF＋長さ＋UTF-16LE。
   - フォント名（ＭＳ ゴシック等）のCStringの直後が文字本体。フォント名の68バイト前に始点X,Y（double、用紙mm）。
   - DXFのTEXTとjwwの文字は同じ順序・同数。座標は DXF = jww×100＋定数 の一次式で対応（全件で誤差ゼロを確認してから使う）。
-- PDF: pdfinfo/pdffontsでベクトルかスキャンかを判定。ベクトルなら PyMuPDF（pip install pymupdf）で get_drawings() と get_text('words'/'dict')。
+- PDF: pdfinfo・pdffonts でベクトルかスキャンかを判定。ベクトルなら PyMuPDF を導入し、図形と文字をそれぞれ取得する（図形は描画要素の取得、文字は語単位または辞書形式）。
   - 図面が90°回転していることが多い。文字方向 dir=(0,1) なら 図面X＝pdf y、図面Y（上）＝pdf x。
   - 線の太さが役割を表すことが多い（例: 0.48＝外形とハッチ、0.72＝凡例記号の引出線、1.2＝変更項目の枠と引出線）。最初に太さ別に描き分けて確認する。
   - **座標系の取り違えに注意**：`page.rotation` が0でないPDFでは、`get_text()`・`get_drawings()` は**回転前**の座標を返し、`get_pixmap(clip=...)` は**回転後**の座標を受け取る。同じ数値をそのまま渡すと切り出す位置がずれる。変換は `pdf/geo.py` の `clip_rect(page, box)` を通す。
