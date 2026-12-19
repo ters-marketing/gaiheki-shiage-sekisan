@@ -77,10 +77,10 @@ description: "設計図書を渡すと、外壁・外部天井の数量を拾い
 - **適用基準は案件により異なる**。自治体工事では県の建築工事実務要覧等が優先されることがあるので、特記仕様書の「適用基準等」を確認し、報告で何に拠ったかを書く。
 
 ## 準備：スクリプトを作業フォルダに書き出す（最初に1回）
-このスキルのコードは、配布の制約（スクリプト・xlsx・PDFを同梱できない）のため、`scripts/*.py.md` に**コードブロック入りのMarkdown**として入っている。実行する前に、次のコマンドで作業フォルダ `/home/claude/sekisan` に実際の `.py` として書き出す。`SKILL_DIR` はこの SKILL.md があるフォルダ。以降の `scripts/…`・`references/…` は、書き出した作業フォルダの中のパスを指す。
+このスキルのコードは、配布の制約（スクリプト・xlsx・PDFを同梱できない）のため、`scripts/*.py.md` に**コードブロック入りのMarkdown**として入っている。実行する前に、次のコマンドで作業フォルダ `/home/claude/sekisan` に実際の `.py` として書き出す。`SKILL_DIR` はこの手順書が置かれているフォルダ。以降の `scripts/…`・`references/…` は、書き出した作業フォルダの中のパスを指す。
 
 ```bash
-SKILL_DIR=<この SKILL.md があるフォルダ> WORK=/home/claude/sekisan python3 - <<'PY'
+SKILL_DIR=<この手順書が置かれているフォルダ> WORK=/home/claude/sekisan python3 - <<'PY'
 import glob, os, re, shutil
 skill, work = os.environ['SKILL_DIR'], os.environ.get('WORK', '/home/claude/sekisan')
 for p in glob.glob(skill + '/scripts/**/*', recursive=True) + glob.glob(skill + '/references/*'):
